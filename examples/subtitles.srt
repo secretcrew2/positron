@@ -1,0 +1,27 @@
+1
+00:00:00,200 --> 00:00:02,100
+A simple pendulum swings in a vertical plane under gravity.
+
+2
+00:00:02,200 --> 00:00:04,400
+A restoring torque pulls the bob back toward equilibrium.
+
+3
+00:00:04,500 --> 00:00:06,400
+For small angles, sine theta is nearly equal to theta.
+
+4
+00:00:06,500 --> 00:00:08,400
+That turns the restoring torque into simple harmonic motion.
+
+5
+00:00:08,500 --> 00:00:10,600
+Angular frequency depends only on gravity and string length.
+
+6
+00:00:10,700 --> 00:00:12,900
+The period follows directly from angular frequency.
+
+7
+00:00:13,000 --> 00:00:15,500
+Maximum speed peaks at the bottom of the harmonic swing.

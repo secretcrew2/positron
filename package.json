@@ -1,0 +1,27 @@
+{
+  "name": "luminous-swiss-vector-compiler",
+  "version": "1.0.0",
+  "description": "Deterministic intermediate spec compiler and 16:9 Hyperframes HTML runtime generator for Luminous Swiss Vector STEM explainers.",
+  "type": "module",
+  "main": "./compile-lsv.mjs",
+  "bin": {
+    "compile-lsv": "./compile-lsv.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "compile": "node compile-lsv.mjs",
+    "test": "node --test test/compile-lsv.test.mjs"
+  },
+  "keywords": [
+    "hyperframes",
+    "katex",
+    "gsap",
+    "svg",
+    "stem",
+    "animation",
+    "compiler"
+  ],
+  "license": "MIT"
+}

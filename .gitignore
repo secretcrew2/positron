@@ -1,0 +1,34 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+out/
+*.log
+
+# Compiled Hyperframes output files (when emitted into project root)
+index.html
+compositions/
+styles/
+scripts/
+
+# Local preview caches, snapshots, and rendered videos
+.hyperframes/
+.thumbnails/
+.waveform-cache/
+renders/
+
+# Normalized scene intermediates emitted beside source examples
+examples/*.json
+examples/*
+!examples/scene.mjs
+!examples/subtitles.srt
+
+# Media & OS files
+assets/*.wav
+assets/*.mp3
+assets/*.m4a
+.DS_Store
+Thumbs.db
+desktop.ini
+neutrino.md
+choreography.md
+
