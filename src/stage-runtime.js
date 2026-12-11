@@ -6,6 +6,7 @@ import {
   ptToPx,
   updateElementsInCameraRig
 } from "./renderer.js";
+import { mountBrandIntroRuntime } from "./brand-intro-runtime.js";
 
 export function mountStageRuntime({ compositionId, scene, overlayIntervals = [], durationSec = 30, fps = 60 }) {
   const renderedElementMap = new Map();
@@ -16,6 +17,7 @@ export function mountStageRuntime({ compositionId, scene, overlayIntervals = [],
   let lastGeomTime = -1;
   let lastRequestedTime = 0;
   let mountedRoot = null;
+  let renderBrandIntro = null;
 
   function applyCamera({ center, zoom }, centerSvgEl, cameraRigEl) {
     const cx = Number(center[0].toFixed(3));
@@ -112,6 +114,9 @@ export function mountStageRuntime({ compositionId, scene, overlayIntervals = [],
       renderedElementMap.clear();
       lastCameraKey = "";
       lastGeomTime = -1;
+      renderBrandIntro = scene.brandIntro
+        ? mountBrandIntroRuntime(rootEl.querySelector("#camera-rig"), { hasFollowingContent: Boolean(scene.brandIntroHasContent) })
+        : null;
     }
     const centerSvgEl = rootEl.querySelector("#center-svg");
     const cameraRigEl = rootEl.querySelector("#camera-rig");
@@ -119,6 +124,7 @@ export function mountStageRuntime({ compositionId, scene, overlayIntervals = [],
     const cam = evaluateCameraAtTime(scene.camera, t);
     applyCamera(cam, centerSvgEl, cameraRigEl);
     updateElementsInCameraRig(cameraRigEl, scene.elements, scene.grid, t, renderedElementMap, geomTime, geometryAtMap);
+    renderBrandIntro?.(t);
     if (geomTime !== lastGeomTime) {
       lastGeomTime = geomTime;
       if (scene.physics?.type === "pendulum") updatePendulumMotion(rootEl, geomTime, scene.grid, scene.physics);

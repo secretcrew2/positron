@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAF8FF" />
+      <stop offset="100%" stop-color="#D0EFFF" />
+    </linearGradient>
+    <linearGradient id="neutrinoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#99F0FF" />
+      <stop offset="40%" stop-color="#38C6F4" />
+      <stop offset="100%" stop-color="#1473B5" />
+    </linearGradient>
+    <linearGradient id="neutrinoHighlight" x1="20%" y1="10%" x2="50%" y2="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="hatGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCE6A3" />
+      <stop offset="100%" stop-color="#D9A441" />
+    </linearGradient>
+    <linearGradient id="hatBrimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCE6A3" />
+      <stop offset="50%" stop-color="#E8B750" />
+      <stop offset="100%" stop-color="#B87D20" />
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7555" />
+      <stop offset="100%" stop-color="#E03816" />
+    </linearGradient>
+    <linearGradient id="drinkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFC837" />
+      <stop offset="100%" stop-color="#FF5B26" />
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#46E0FF" />
+      <stop offset="50%" stop-color="#24B3EB" />
+      <stop offset="100%" stop-color="#0A5B8E" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0A2C42" flood-opacity="0.25" />
+    </filter>
+    <filter id="textShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#051C2B" flood-opacity="0.3" />
+    </filter>
+    <path id="textPathBottom" d="M 230,730 A 310,310 0 0,0 770,730" fill="none" />
+  </defs>
+
+  <style>
+    .font-neutrino {
+      font-family: 'Montserrat', 'Impact', 'Arial Black', sans-serif;
+      font-weight: 900;
+      fill: url(#textGrad);
+      stroke: #07263D;
+      stroke-width: 16px;
+      stroke-linejoin: round;
+      paint-order: stroke fill;
+      letter-spacing: 2px;
+    }
+    .stroke-dark {
+      stroke: #07263D;
+      stroke-width: 8px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stroke-thin {
+      stroke: #07263D;
+      stroke-width: 4px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .orbit-line {
+      stroke: #48CBEA;
+      stroke-width: 5px;
+      stroke-dasharray: 8 8;
+      fill: none;
+    }
+  </style>
+
+  <g filter="url(#shadow)">
+    <circle cx="500" cy="450" r="380" fill="#FFFFFF" stroke="#07263D" stroke-width="12" />
+    <circle cx="500" cy="450" r="365" fill="#EBF9FF" stroke="#2296C4" stroke-width="6" />
+    <circle cx="500" cy="450" r="345" fill="none" stroke="#BFE9FA" stroke-width="2" stroke-dasharray="10 6" />
+    <ellipse cx="500" cy="430" rx="360" ry="120" transform="rotate(-25 500 430)" class="orbit-line" />
+    <ellipse cx="500" cy="430" rx="340" ry="100" transform="rotate(35 500 430)" class="orbit-line" style="stroke: #0BB1D9; opacity: 0.7;" />
+    <circle cx="210" cy="310" r="14" fill="#30C9F0" class="stroke-dark" />
+    <circle cx="780" cy="340" r="12" fill="#30C9F0" class="stroke-dark" />
+    <circle cx="720" cy="220" r="8" fill="#FFD13B" class="stroke-dark" />
+    <circle cx="260" cy="560" r="10" fill="#FF6D40" class="stroke-dark" />
+    <path d="M 270,230 Q 270,240 280,240 Q 270,240 270,250 Q 270,240 260,240 Q 270,240 270,230 Z" fill="#FFE169" />
+    <path d="M 720,400 Q 720,410 730,410 Q 720,410 720,420 Q 720,410 710,410 Q 720,410 720,400 Z" fill="#FFE169" />
+    <path d="M 680,260 Q 680,265 685,265 Q 680,265 680,270 Q 680,265 675,265 Q 680,265 680,260 Z" fill="#FFF" />
+    <path d="M 180,590 Q 260,575 340,590 T 500,590 T 660,590 T 820,590 C 790,700 650,780 500,780 C 350,780 210,700 180,590 Z" fill="#18689C" opacity="0.3" />
+    <path d="M 210,630 Q 300,615 390,630 T 570,630 T 750,630 C 730,710 620,765 500,765 C 380,765 270,710 210,630 Z" fill="#0E4B75" opacity="0.4" />
+  </g>
+
+  <g>
+    <path d="M 330,300 Q 250,220 220,270 Q 250,340 330,320 Z" fill="#99F0FF" opacity="0.6" />
+    <path d="M 650,280 Q 740,210 770,260 Q 720,330 650,310 Z" fill="#99F0FF" opacity="0.6" />
+    <circle cx="500" cy="440" r="160" fill="url(#neutrinoGrad)" class="stroke-dark" stroke-width="10" />
+    <path d="M 360,400 A 140,140 0 0,1 640,400 A 140,145 0 0,0 360,400 Z" fill="url(#neutrinoHighlight)" />
+    <ellipse cx="395" cy="485" rx="20" ry="12" fill="#FF69B4" opacity="0.4" transform="rotate(-10 395 485)" />
+    <ellipse cx="605" cy="485" rx="20" ry="12" fill="#FF69B4" opacity="0.4" transform="rotate(10 605 485)" />
+    <path d="M 485,535 Q 500,560 512,535 Q 520,520 532,532" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" />
+    <circle cx="485" cy="535" r="3.5" fill="#FFFFFF" />
+    <circle cx="532" cy="532" r="3.5" fill="#FFFFFF" />
+    <g>
+      <path d="M 360,490 C 310,485 280,515 285,540 C 290,555 315,555 350,520" fill="#32BEEC" class="stroke-dark" />
+      <path d="M 285,520 C 275,515 260,525 265,540 C 270,550 285,550 290,535 Z" fill="#32BEEC" class="stroke-dark" />
+      <path d="M 250,470 L 300,470 L 290,515 L 260,515 Z" fill="rgba(255,255,255,0.7)" class="stroke-thin" />
+      <path d="M 252,475 L 298,475 L 288,510 L 262,510 Z" fill="url(#drinkGrad)" />
+      <path d="M 275,515 L 275,540 M 260,540 L 290,540" fill="none" stroke="#07263D" stroke-width="4" stroke-linecap="round" />
+      <path d="M 280,480 L 305,435 L 315,435" fill="none" stroke="#FF4B4B" stroke-width="5" stroke-linecap="round" />
+      <path d="M 255,475 L 245,450" fill="none" stroke="#07263D" stroke-width="3" />
+      <path d="M 245,450 C 235,450 225,465 220,470 C 235,465 245,465 255,470 Z" fill="#FF5353" class="stroke-thin" stroke-width="3" />
+      <path d="M 245,450 L 235,470" stroke="#07263D" stroke-width="2" />
+      <path d="M 245,450 L 245,470" stroke="#07263D" stroke-width="2" />
+    </g>
+    <g>
+      <path d="M 640,490 C 690,485 730,510 735,535 C 735,550 710,555 650,520" fill="#32BEEC" class="stroke-dark" />
+      <path d="M 725,515 C 732,500 745,500 745,515 C 745,525 735,535 725,535 Z" fill="#32BEEC" class="stroke-dark" />
+      <path d="M 720,510 C 725,480 742,475 745,490 C 742,505 730,512 725,515 Z" fill="#32BEEC" class="stroke-dark" />
+    </g>
+    <g>
+      <path d="M 390,520 C 390,560 410,610 500,610 C 590,610 610,560 610,520 C 580,505 550,525 500,525 C 450,525 420,505 390,520 Z" fill="url(#shirtGrad)" class="stroke-dark" />
+      <path d="M 370,510 L 340,545 L 380,560 Z" fill="url(#shirtGrad)" class="stroke-dark" />
+      <path d="M 630,510 L 660,545 L 620,560 Z" fill="url(#shirtGrad)" class="stroke-dark" />
+      <path d="M 430,540 Q 440,530 435,550 Q 425,560 430,540 Z" fill="#FFE869" />
+      <path d="M 470,565 Q 480,555 475,575 Q 465,585 470,565 Z" fill="#FFE869" />
+      <path d="M 540,555 Q 550,545 545,565 Q 535,575 540,555 Z" fill="#FFE869" />
+      <path d="M 575,535 Q 585,525 580,545 Q 570,555 575,535 Z" fill="#FFE869" />
+      <line x1="500" y1="525" x2="500" y2="605" stroke="#07263D" stroke-width="4" />
+      <circle cx="500" cy="550" r="5" fill="#FFE869" class="stroke-thin" stroke-width="2" />
+      <circle cx="500" cy="580" r="5" fill="#FFE869" class="stroke-thin" stroke-width="2" />
+    </g>
+    <path d="M 455,475 Q 500,515 545,475 C 540,515 460,515 455,475 Z" fill="#8B1424" class="stroke-dark" />
+    <path d="M 470,488 Q 500,512 530,488 C 520,505 480,505 470,488 Z" fill="#FF7285" />
+    <path d="M 462,479 Q 500,488 538,479 C 532,468 468,468 462,479 Z" fill="#FFFFFF" />
+    <g filter="url(#textShadow)">
+      <path d="M 390,410 C 390,380 475,380 475,410 C 475,455 390,455 390,410 Z" fill="#1C212A" class="stroke-dark" stroke-width="10" />
+      <path d="M 525,410 C 525,380 610,380 610,410 C 610,455 525,455 525,410 Z" fill="#1C212A" class="stroke-dark" stroke-width="10" />
+      <path d="M 470,402 Q 500,395 530,402" fill="none" stroke="#07263D" stroke-width="11" stroke-linecap="round" />
+      <path d="M 405,395 L 435,395 Q 440,410 420,430 L 405,420 Z" fill="rgba(255,255,255,0.4)" />
+      <path d="M 540,395 L 570,395 Q 575,410 555,430 L 540,420 Z" fill="rgba(255,255,255,0.4)" />
+      <circle cx="455" cy="400" r="5" fill="#FFF" opacity="0.6" />
+      <circle cx="590" cy="400" r="5" fill="#FFF" opacity="0.6" />
+    </g>
+    <g>
+      <path d="M 405,245 C 410,140 590,140 595,245 Z" fill="url(#hatGrad)" class="stroke-dark" stroke-width="9" />
+      <path d="M 430,210 Q 500,190 570,210" fill="none" stroke="#CD8D20" stroke-width="3" opacity="0.5" />
+      <path d="M 450,175 Q 500,160 550,175" fill="none" stroke="#CD8D20" stroke-width="3" opacity="0.5" />
+      <path d="M 402,240 Q 500,248 598,240 L 602,260 Q 500,268 398,260 Z" fill="#FF5353" class="stroke-dark" stroke-width="6" />
+      <path d="M 425,245 Q 435,242 430,255 Z" fill="#FFE169" />
+      <path d="M 475,247 Q 485,244 480,257 Z" fill="#FFE169" />
+      <path d="M 525,247 Q 535,244 530,257 Z" fill="#FFE169" />
+      <path d="M 575,245 Q 585,242 580,255 Z" fill="#FFE169" />
+      <path d="M 330,270 C 330,245 670,245 670,270 C 670,295 330,295 330,270 Z" fill="url(#hatBrimGrad)" class="stroke-dark" stroke-width="9" />
+      <path d="M 350,270 Q 500,285 650,270" fill="none" stroke="#B0781D" stroke-width="4" />
+    </g>
+  </g>
+
+  <g filter="url(#textShadow)">
+    <g transform="translate(0, 30)">
+      <text x="500" y="650" text-anchor="middle" font-size="115" class="font-neutrino">NEUTRINO</text>
+      <text x="500" y="650" text-anchor="middle" font-size="115" class="font-neutrino" fill="url(#textGrad)" stroke="none">NEUTRINO</text>
+      <text x="500" y="646" text-anchor="middle" font-size="115" font-family="&#39;Montserrat&#39;, &#39;Impact&#39;, &#39;Arial Black&#39;, sans-serif" font-weight="900" fill="#FFFFFF" opacity="0.8" stroke="none">NEUTRINO</text>
+    </g>
+    <g transform="translate(0, 35)">
+      <path d="M 280,725 Q 500,775 720,725 L 710,770 Q 500,820 290,770 Z" fill="#FFC837" class="stroke-dark" stroke-width="8" />
+      <path d="M 290,735 Q 500,785 710,735 L 702,760 Q 500,810 298,760 Z" fill="#FFE066" />
+      <path d="M 280,725 L 250,755 L 290,770 Z" fill="#C6940C" class="stroke-dark" stroke-width="6" />
+      <path d="M 720,725 L 750,755 L 710,770 Z" fill="#C6940C" class="stroke-dark" stroke-width="6" />
+      <text font-family="&#39;Montserrat&#39;, &#39;Arial Black&#39;, sans-serif" font-weight="900" font-size="34" fill="#07263D" letter-spacing="4">
+        <textPath href="#textPathBottom" startOffset="50%" text-anchor="middle">ON VACATION</textPath>
+      </text>
+    </g>
+  </g>
+
+  <line x1="220" y1="745" x2="240" y2="745" stroke="#07263D" stroke-width="5" stroke-linecap="round" />
+  <line x1="215" y1="755" x2="235" y2="755" stroke="#07263D" stroke-width="4" stroke-linecap="round" />
+  <line x1="760" y1="745" x2="780" y2="745" stroke="#07263D" stroke-width="5" stroke-linecap="round" />
+  <line x1="765" y1="755" x2="785" y2="755" stroke="#07263D" stroke-width="4" stroke-linecap="round" />
+</svg>

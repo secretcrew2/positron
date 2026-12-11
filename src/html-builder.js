@@ -27,6 +27,7 @@ import {
   resolvePillCollisions,
   seekStageTimelineToGeomTime
 } from "./timeline-camera.js";
+import { buildBrandIntroSvgMarkup } from "./brand-intro-runtime.js";
 import {
   computeElementStateAtTime,
   computeEquationHudState,
@@ -187,6 +188,9 @@ export function buildStageLayerHtml(scene, {
   fps = 60,
   compositionId = "lsv-stage"
 } = {}) {
+  const isFullCanvas = Boolean(scene.brandIntro);
+  const viewBox = isFullCanvas ? "0 0 1920 1080" : "430.1 27 1059.8 1020.6";
+  const introMarkup = isFullCanvas ? buildBrandIntroSvgMarkup() : "";
   return `<template>
   <div
     id="${escapeHtml(compositionId)}"
@@ -196,8 +200,8 @@ export function buildStageLayerHtml(scene, {
     data-duration="${Number(durationSec) || 30}"
     style="position: relative; width: 100%; height: 100%;"
   >
-    <svg id="center-svg" viewBox="430.1 27 1059.8 1020.6" preserveAspectRatio="none" width="1920" height="1080" style="width:100%;height:100%;display:block;overflow:visible;">
-      <g id="camera-rig"></g>
+    <svg id="center-svg" viewBox="${viewBox}" preserveAspectRatio="none" width="1920" height="1080" style="width:100%;height:100%;display:block;overflow:visible;">
+      <g id="camera-rig">${introMarkup}</g>
     </svg>
     <script type="module">
       import { mountStageRuntime } from "../src/stage-runtime.js";
@@ -252,6 +256,13 @@ export function buildPillLayerHtml(scene, {
         const safeX = clamp(stageX, 445, 1475);
         const safeCeiling = safeX >= 520 && safeX <= 1400 ? 912 : 922;
         const safeY = clamp(stageY, 54, safeCeiling);
+        if (SCENE.brandIntro) {
+          return {
+            x: (safeX / 1920) * 100,
+            y: (safeY / 1080) * 100,
+            scale: z
+          };
+        }
         return {
           x: ((safeX - 430.1) / 1059.8) * 100,
           y: ((safeY - 27) / 1020.6) * 100,
@@ -581,6 +592,8 @@ export function buildCompositionHtml(scene, cues = [], {
   const stageCompId = `${compositionId}-stage`;
   const pillsCompId = `${compositionId}-pills`;
   const hudCompId = `${compositionId}-hud`;
+  const sceneHostClass = scene.brandIntro ? "clip" : "clip zone-center";
+  const fullFrameStyle = scene.brandIntro ? 'style="position:absolute;inset:0;width:100%;height:100%;"' : "";
   const layoutCss = getLayoutStylesCss();
   const keywords = Array.isArray(scene.keywords) ? scene.keywords : [];
 
@@ -670,25 +683,28 @@ ${layoutCss}
     data-composition-id="${escapeHtml(compositionId)}"
     data-width="${CANVAS.width}"
     data-height="${CANVAS.height}"
+    data-fps="${Number(fps) || 60}"
     data-duration="${Number(durationSec) || 30}"
   >
     ${audioSrc ? `<audio id="voiceover-audio" class="clip" data-track-kind="audio" data-start="${Math.max(0, Number(audioStartSec) || 0)}" data-duration="${Math.max(0, (Number(durationSec) || 30) - (Number(audioStartSec) || 0))}" data-volume="1" preload="auto" src="${escapeHtml(audioSrc)}"></audio>` : ""}
     <div
       id="${escapeHtml(stageCompId)}"
-      class="clip zone-center"
+      class="${sceneHostClass}"
       data-composition-id="${escapeHtml(stageCompId)}"
       data-composition-src="${escapeHtml(stageSrc)}"
       data-start="0"
       data-duration="${Number(durationSec) || 30}"
+      ${fullFrameStyle}
     ></div>
 
     <div
       id="${escapeHtml(pillsCompId)}"
-      class="clip zone-center"
+      class="${sceneHostClass}"
       data-composition-id="${escapeHtml(pillsCompId)}"
       data-composition-src="${escapeHtml(pillsSrc)}"
       data-start="0"
       data-duration="${Number(durationSec) || 30}"
+      ${fullFrameStyle}
     ></div>
 
     <div
@@ -770,7 +786,10 @@ export function writeCompositionHtmlFile(scene, srtText = "", htmlOutPath = "com
   const lastCueEnd = cues.reduce((max, c) => Math.max(max, c.endSec || 0), 0);
   const lastStepAt = (scene.steps || []).reduce((max, s) => Math.max(max, s.at || 0), 0);
   const lastElementEnd = (scene.elements || []).reduce((max, el) => Math.max(max, el.hideAt ?? ((el.at || 0) + (el.duration || 0))), 0);
-  const durationSec = Math.max(10, Math.ceil(Math.max(lastCueEnd, lastStepAt, lastElementEnd) + 2));
+  const requestedDuration = Number(scene.compositionDurationSec);
+  const durationSec = Number.isFinite(requestedDuration) && requestedDuration > 0
+    ? requestedDuration
+    : Math.max(10, Math.ceil(Math.max(lastCueEnd, lastStepAt, lastElementEnd) + 2));
   const fps = Math.max(1, Number(scene.fps ?? scene.audio?.fps) || 60);
 
   const compositionId = (scene.title || "lsv-scene")

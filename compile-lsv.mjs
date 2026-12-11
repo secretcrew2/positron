@@ -79,6 +79,61 @@ export function applyIntroTitleHold(scene) {
   return holdSec;
 }
 
+export function applyBrandIntro(scene) {
+  if (!scene?.brandIntro) return 0;
+  const hasContent = scene.brandIntroHasContent ?? Boolean(
+    (scene.steps || []).length ||
+    (scene.elements || []).length ||
+    (scene.camera || []).length ||
+    scene.audio
+  );
+  scene.brandIntroHasContent = hasContent;
+  if (!hasContent) return 0;
+
+  const offsetSec = Number(scene.brandIntroDurationSec) || 12;
+  if (scene.brandIntroOffsetApplied) return offsetSec;
+  const shift = (item, key = "at") => {
+    if (Number.isFinite(Number(item?.[key]))) item[key] = Number((Number(item[key]) + offsetSec).toFixed(3));
+  };
+
+  for (const step of scene.steps || []) shift(step);
+  for (const item of scene.leftRail?.tocItems || []) {
+    if (item && typeof item === "object") shift(item, "revealAt");
+  }
+  for (const element of scene.elements || []) {
+    shift(element);
+    shift(element, "hideAt");
+    shift(element, "dimAt");
+  }
+  for (const keyframe of scene.camera || []) shift(keyframe);
+  if (Number.isFinite(Number(scene.physics?.startSec))) shift(scene.physics, "startSec");
+
+  if (scene.audio) {
+    const configuredAudioStart = Number(scene.audioStartSec ?? scene.audio?.startSec ?? 0);
+    scene.audioStartSec = Number((configuredAudioStart + offsetSec).toFixed(3));
+  }
+  if (Number.isFinite(Number(scene.compositionDurationSec))) {
+    scene.compositionDurationSec = Number((Number(scene.compositionDurationSec) + offsetSec).toFixed(3));
+  }
+
+  scene.brandIntroOffsetSec = offsetSec;
+  scene.brandIntroOffsetApplied = true;
+  return offsetSec;
+}
+
+export function offsetSrtTimestamps(srtText, offsetSec) {
+  const offsetMs = Math.round(Number(offsetSec) * 1000);
+  if (!Number.isFinite(offsetMs) || offsetMs <= 0) return String(srtText ?? "");
+  return String(srtText ?? "").replace(/(\d{2}):(\d{2}):(\d{2}),(\d{3})/g, (_match, hh, mm, ss, mmm) => {
+    const totalMs = (((Number(hh) * 60 + Number(mm)) * 60 + Number(ss)) * 1000 + Number(mmm) + offsetMs);
+    const outH = Math.floor(totalMs / 3600000);
+    const outM = Math.floor((totalMs % 3600000) / 60000);
+    const outS = Math.floor((totalMs % 60000) / 1000);
+    const outMs = totalMs % 1000;
+    return `${String(outH).padStart(2, "0")}:${String(outM).padStart(2, "0")}:${String(outS).padStart(2, "0")},${String(outMs).padStart(3, "0")}`;
+  });
+}
+
 async function main() {
   const args = process.argv.slice(2);
   if (args.length < 1) {
@@ -113,6 +168,7 @@ async function main() {
     parsed = compileHandoffToScene(parsed);
   }
 
+  const brandIntroOffsetSec = applyBrandIntro(parsed);
   applyIntroTitleHold(parsed);
 
   if (normalizeEquationLifecycle(parsed)) {
@@ -148,6 +204,7 @@ async function main() {
   let cues = [];
   if (srtArg && fs.existsSync(path.resolve(srtArg))) {
     srtText = fs.readFileSync(path.resolve(srtArg), "utf8");
+    if (brandIntroOffsetSec > 0) srtText = offsetSrtTimestamps(srtText, brandIntroOffsetSec);
     cues = parseSrtCues(srtText);
     console.log(`Loaded ${cues.length} subtitle cues from ${path.basename(srtArg)}`);
   }

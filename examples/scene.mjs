@@ -2,6 +2,7 @@ const eq = String.raw;
 
 export default {
   "title": "Projectile Motion & Parabolic Trajectory",
+  "brandIntro": true,
   "domain": "Classical Mechanics",
   "audio": {
     "src": "../assets/voiceover.m4a",
